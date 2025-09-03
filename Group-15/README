@@ -1,0 +1,47 @@
+Installation
+To run this project, you need to have the following libraries installed:
+	pip install numpy pandas scikit-learn tensorflow keras keras-preprocessing
+Make sure that you have the required datasets in the datasets folder given in the mini project folder.
+
+Datasets
+The project uses three datasets, each with a unique format and preprocessing method:
+
+1. Emoticons Dataset: Contains sequences of emoticons, which are treated as character-level sequences.
+2. Numerical Feature Dataset (.npz): A collection of numerical features stored in .npz files.
+3. Text Sequence Dataset: Consists of sequences of numerical strings representing categorical features.
+
+Each dataset undergoes specific preprocessing and is then fed into the respective models.
+
+Methodology
+
+1. Emoticon Dataset (LSTM)
+   Preprocessing: Tokenized the emoticons character-wise and padded the sequences to the same length.
+   Model: LSTM network with an embedding layer.
+   Output: A binary classification task with the model predicting labels for the emoticon sequences.
+2. Numerical Feature Dataset (LSTM)
+   Preprocessing: Loaded and reshaped the .npz files for training, validation, and testing.
+   Model: LSTM model trained on the feature dataset with the goal of binary classification.
+3. Text Sequence Dataset (LSTM)
+   Preprocessing: Converted numerical sequences to lists of integers and padded to uniform length.
+   Model: LSTM with an embedding layer that classifies the sequences.
+4. Combined Dataset (Random Forest)
+   Preprocessing: Combined the features from all three datasets.
+   Model: A RandomForest classifier was trained on the combined dataset to predict labels based on all feature types.
+
+Output
+Validation Accuracy: The models provide validation accuracy for each dataset individually as well as the combined dataset.
+Displayed in the console after model evaluation.
+
+Predictions: Predictions for the test datasets are saved in separate text files:
+pred_emoticon.txt
+pred_deepfeat.txt
+pred_textseq.txt
+pred_combined.txt
+
+References
+
+1. LSTM Networks: Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural computation, 9(8), 1735-1780. doi:10.1162/neco.1997.9.8.1735.
+2. Random Forest: Breiman, L. (2001). Random forests. Machine Learning, 45, 5-32. doi:10.1023/A:1010933404324.
+3. Keras Documentation: Official Keras documentation for building and training models using LSTMs and other deep learning techniques. Available at: https://keras.io.
+4. Scikit-learn Documentation: Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., ... & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. Journal of machine learning research, 12, 2825-2830. Available at: https://scikit-learn.org/stable/.
+5. TensorFlow Documentation: TensorFlow tutorials and API documentation, essential for working with TensorFlow and Keras. Available at: https://www.tensorflow.org.
